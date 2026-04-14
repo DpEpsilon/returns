@@ -93,7 +93,7 @@ def default_settings(container_type: type[Lawful]) -> Settings:
         use_init=False,
         container_strategy=None,
         type_strategies={
-            TypeVar: type_vars_factory,  # type: ignore[dict-item]
+            TypeVar: type_vars_factory,
             Callable: pure_functions_factory,  # type: ignore[dict-item]
         },
     )
@@ -193,7 +193,7 @@ def type_vars_factory(thing: type[object]) -> StrategyFactory:
     We ensure that values inside strategies are self-equal.
     For example, ``float('nan')`` does not work for us.
     """
-    return types.resolve_TypeVar(thing).filter(  # type: ignore[no-any-return]
+    return types.resolve_TypeVar(thing).filter(
         lambda inner: inner == inner,  # noqa: PLR0124, WPS312
     )
 
@@ -225,7 +225,7 @@ def clean_plugin_context() -> Iterator[None]:
 
 
 def _clean_caches() -> None:
-    st.from_type.__clear_cache()  # type: ignore[attr-defined]  # noqa: SLF001
+    st.from_type.__clear_cache()  # noqa: SLF001
 
 
 def _create_law_test_case(

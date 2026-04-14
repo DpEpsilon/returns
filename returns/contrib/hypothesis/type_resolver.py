@@ -72,4 +72,4 @@ def apply_strategy(
 
 
 def _clean_caches() -> None:
-    st.from_type.__clear_cache()  # type: ignore[attr-defined]  # noqa: SLF001
+    st.from_type.__clear_cache()  # noqa: SLF001
