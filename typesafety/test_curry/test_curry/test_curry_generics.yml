@@ -12,7 +12,7 @@
 
     x: list[int]
 
-    reveal_type(zero)  # N: Revealed type is "def [T] (arg: list[T`-1]) -> T`-1"
+    reveal_type(zero)  # N: Revealed type is "def [T] (arg: list[T]) -> T"
     reveal_type(zero(x))  # N: Revealed type is "int"
 
 
@@ -30,7 +30,7 @@
 
     x: list[int]
 
-    reveal_type(zero)  # N: Revealed type is "Overload(def [T] (arg: list[T`-1]) -> def (other: int) -> T`-1, def [T] (arg: list[T`-1], other: int) -> T`-1)"
+    reveal_type(zero)  # N: Revealed type is "Overload(def [T] (arg: list[T]) -> def (other: int) -> T, def [T] (arg: list[T], other: int) -> T)"
     reveal_type(zero(x))  # N: Revealed type is "def (other: int) -> int"
     reveal_type(zero(x)(1))  # N: Revealed type is "int"
     reveal_type(zero(x, 1))  # N: Revealed type is "int"
@@ -72,7 +72,7 @@
 
     x: list[int]
 
-    reveal_type(zero)  # N: Revealed type is "Overload(def [T] (arg: T`-1) -> def [T] (other: list[T`-1]) -> T`-1, def [T] (arg: T`-1, other: list[T`-1]) -> T`-1)"
-    reveal_type(zero(1))  # N: Revealed type is "def [T] (other: list[T`2]) -> T`2"
+    reveal_type(zero)  # N: Revealed type is "Overload(def [T] (arg: T) -> def [T] (other: list[T]) -> T, def [T] (arg: T, other: list[T]) -> T)"
+    reveal_type(zero(1))  # N: Revealed type is "def [T] (other: list[T]) -> T"
     reveal_type(zero(1)(x))  # N: Revealed type is "int"
     reveal_type(zero(1, x))  # N: Revealed type is "int"

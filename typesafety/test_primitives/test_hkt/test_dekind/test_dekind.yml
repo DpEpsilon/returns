@@ -23,7 +23,7 @@
         function: Callable[[T], Kind1[Bindable1, N]],
     ) -> Bindable1[N]:
         x = dekind(instance.bind(function))
-        reveal_type(x)  # N: Revealed type is "returns.interfaces.bindable.BindableN[N`-2, Never, Never]"
+        reveal_type(x)  # N: Revealed type is "returns.interfaces.bindable.BindableN[N, Never, Never]"
         return x
 
 
@@ -53,7 +53,7 @@
                 'IO', Callable[[_ValueType], _NewValueType],
             ],
         ):
-            reveal_type(dekind(container))  # N: Revealed type is "main.IO[def (_ValueType`1) -> _NewValueType`-1]"
+            reveal_type(dekind(container))  # N: Revealed type is "main.IO[def (_ValueType) -> _NewValueType]"
 
 
 - case: dekind_wrong_non_instance

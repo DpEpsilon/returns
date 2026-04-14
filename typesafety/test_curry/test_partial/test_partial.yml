@@ -149,4 +149,4 @@
         default: _SecondType,
         function: Callable[[_SecondType, _FirstType], _SecondType],
     ):
-        reveal_type(partial(function, default))  # N: Revealed type is "def (_FirstType`-2) -> _SecondType`-1"
+        reveal_type(partial(function, default))  # N: Revealed type is "def (_FirstType) -> _SecondType"

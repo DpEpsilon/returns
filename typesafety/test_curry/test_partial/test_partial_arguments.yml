@@ -178,7 +178,7 @@
 
     def receives_type(a: int, t: Type[I]) -> I:
         x = partial(t, a)
-        reveal_type(x)  # N: Revealed type is "def () -> I`-1"
+        reveal_type(x)  # N: Revealed type is "def () -> I"
         reveal_type(x().arg)  # N: Revealed type is "int"
         return t(1)
 
