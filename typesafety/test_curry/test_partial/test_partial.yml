@@ -132,7 +132,6 @@
 
     partial(multiple, missing=1)
   out: |
-    main:4: note: "multiple" defined here
     main:10: error: Unexpected keyword argument "missing" for "multiple"  [call-arg]
 
 
