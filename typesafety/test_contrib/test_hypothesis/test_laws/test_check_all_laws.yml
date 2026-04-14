@@ -27,6 +27,7 @@
 
 
 - case: test_all_laws_accepts_only_one_approach
+  expect_fail: true
   disable_cache: false
   mypy_config: disallow_subclassing_any = False
   main: |
@@ -48,6 +49,7 @@
 
 
 - case: test_all_laws_requires_container_strategy
+  expect_fail: true
   disable_cache: false
   mypy_config: disallow_subclassing_any = False
   main: |

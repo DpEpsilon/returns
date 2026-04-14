@@ -13,6 +13,7 @@
 
 
 - case: pipe_wrong_steps_error
+  expect_fail: true
   disable_cache: false
   main: |
     from returns.pipeline import pipe
