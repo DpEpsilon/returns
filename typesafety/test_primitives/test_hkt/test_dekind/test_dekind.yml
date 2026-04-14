@@ -5,7 +5,7 @@
     from returns.primitives.hkt import Kind1, dekind
 
     container: Kind1[IO, int]
-    reveal_type(dekind(container))  # N: Revealed type is "returns.io.IO[builtins.int]"
+    reveal_type(dekind(container))  # N: Revealed type is "returns.io.IO[int]"
 
 
 - case: dekind_bindable
@@ -34,7 +34,7 @@
     from returns.primitives.hkt import Kind2, dekind
 
     container: Kind2[IOResult, int, str]
-    reveal_type(dekind(container))  # N: Revealed type is "returns.io.IOResult[builtins.int, builtins.str]"
+    reveal_type(dekind(container))  # N: Revealed type is "returns.io.IOResult[int, str]"
 
 
 - case: dekind_correct_typevar
